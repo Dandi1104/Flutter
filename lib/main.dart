@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
 void main(List<String> args) {
-  runApp(MyApp());
+  Widget app = const MyApp();
+  runApp(app);
 }
 
 class MyApp extends StatelessWidget {
@@ -9,101 +10,189 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "Profile Page",
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        body: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              height: 320,
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage("assets/images/background.jpg"),
-                  fit: BoxFit.fill,
+    final headerImage = Container(
+      width: double.infinity,
+      height: 320,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage('assets/images/background.jpg'),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: Container(
+        margin: const EdgeInsets.only(top: 44),
+        child: Column(
+          children: const [
+            CircleAvatar(
+              radius: 64,
+              backgroundImage: AssetImage('assets/images/profile.jpg'),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Norma Sidiq Adiluhur',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 10),
+            Text(
+              'Software Development Engineer',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white54,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final personalInfo = Container(
+      margin: const EdgeInsets.all(54),
+      child: Column(
+        children: [
+          const SizedBox(height: 20),
+          Row(
+            children: const [
+              Icon(Icons.mail, color: Color.fromRGBO(4, 79, 79, 0.698)),
+              SizedBox(width: 15),
+              Text('normasdq23@gmail.com'),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Row(
+            children: const [
+              Icon(
+                Icons.phone_android,
+                color: Color.fromRGBO(4, 79, 79, 0.698),
+              ),
+              SizedBox(width: 15),
+              Text('+62 81234567890'),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Row(
+            children: const [
+              Icon(Icons.group_add, color: Color.fromRGBO(4, 79, 79, 0.698)),
+              SizedBox(width: 15),
+              Text('Add to Group'),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Row(
+            children: const [
+              Icon(Icons.comment, color: Color.fromRGBO(4, 79, 79, 0.698)),
+              SizedBox(width: 15),
+              Text('Show all Comments'),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final followButton = ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        backgroundColor: const Color.fromARGB(177, 141, 215, 215),
+      ),
+      onPressed: () {},
+      child: const Text('FOLLOW ME'),
+    );
+
+    final numberInfo = Container(
+      height: 100,
+      decoration: BoxDecoration(
+        boxShadow: const [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(2, 4)),
+        ],
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      margin: const EdgeInsets.symmetric(vertical: 270, horizontal: 24),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Text(
+                'Photos',
+                style: TextStyle(
+                  color: Colors.black38,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
                 ),
               ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircleAvatar(
-                    radius: 50,
-                    backgroundImage: AssetImage("assets/images/profile.jpg"),
-                  ),
-                  Text(
-                    "Norma Sidiq Adiluhur",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 28,
-                    ),
-                  ),
-                  Text(
-                    "Vibe Coding",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w400,
-                      fontSize: 20,
-                    ),
-                  ),
-                ],
+              SizedBox(height: 10),
+              Text(
+                '150',
+                style: TextStyle(
+                  color: Color.fromARGB(255, 8, 177, 166),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
-            ),
-            Container(
-              margin: EdgeInsets.symmetric(vertical: 60, horizontal: 48),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.mail),
-                      SizedBox(width: 16),
-                      Text("normasidiq@outlook.com"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(Icons.phone),
-                      SizedBox(width: 16),
-                      Text("+62 812-3456-7890"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(Icons.group_add),
-                      SizedBox(width: 16),
-                      Text("normasidiq@outlook.com"),
-                    ],
-                  ),
-                  Row(
-                    children: [
-                      Icon(Icons.comment),
-                      SizedBox(width: 16),
-                      Text("normasidiq@outlook.com"),
-                    ],
-                  ),
-                  SizedBox(height: 40),
-                  SizedBox(
-                    height: 40,
-                    width: 150,
-                    child: ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.green,
-                      ),
-                      onPressed: () {},
-                      child: Text(
-                        "Follow Me",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Text(
+                'Followers',
+                style: TextStyle(
+                  color: Colors.black38,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
               ),
-            ),
+              SizedBox(height: 10),
+              Text(
+                '3275',
+                style: TextStyle(
+                  color: Color.fromARGB(255, 8, 177, 166),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Text(
+                'Following',
+                style: TextStyle(
+                  color: Colors.black38,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+              SizedBox(height: 10),
+              Text(
+                '1250',
+                style: TextStyle(
+                  color: Color.fromARGB(255, 8, 177, 166),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Profile Screen',
+      home: Scaffold(
+        body: Stack(
+          children: [
+            Column(children: [headerImage, personalInfo, followButton]),
+            numberInfo,
           ],
         ),
       ),
